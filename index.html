@@ -685,11 +685,12 @@
     #tab-miao:checked ~ #sectionsContainer .section-card[data-section="personal"],
     #tab-bojun:checked ~ #sectionsContainer .section-card[data-section="tesla"],
     #tab-bojun:checked ~ #sectionsContainer .section-card[data-section="personal"],
-    #tab-bojun:checked ~ #sectionsContainer .section-card[data-section="food"],
+    #tab-bojun:checked ~ #sectionsContainer .section-card[data-section="food"]:not(:has(.check-item[data-team="bojun"])),
     #tab-zeng:checked ~ #sectionsContainer .section-card[data-section="tesla"],
     #tab-zeng:checked ~ #sectionsContainer .section-card[data-section="personal"],
     #tab-xiu:checked ~ #sectionsContainer .section-card[data-section="tesla"],
-    #tab-xiu:checked ~ #sectionsContainer .section-card[data-section="personal"] {
+    #tab-xiu:checked ~ #sectionsContainer .section-card[data-section="personal"],
+    #tab-xiu:checked ~ #sectionsContainer .section-card[data-section="food"]:not(:has(.check-item[data-team="xiu"])) {
       display: none;
     }
 
@@ -827,6 +828,7 @@
       gap: 12px;
       padding: 11px 10px;
       flex: 1;
+      min-width: 0;
       cursor: pointer;
     }
 
@@ -963,6 +965,91 @@
 
     .delete-btn:hover {
       color: var(--danger-text);
+    }
+
+    /* Live Claim Dropdown */
+    .claim-select {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      margin: 9px 10px 9px 0;
+      padding: 6px 26px 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1.4;
+      cursor: pointer;
+      outline: none;
+      background-color: rgba(224, 145, 69, 0.11);
+      color: #f6b978;
+      border: 1.5px dashed rgba(224, 145, 69, 0.65);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e09145' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 11px 11px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .claim-select:hover {
+      filter: brightness(1.12);
+    }
+
+    .claim-select:focus {
+      box-shadow: 0 0 0 2px rgba(224, 145, 69, 0.35);
+    }
+
+    .claim-select:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .claim-select option {
+      background: #14161a;
+      color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    .claim-select.claim-miao {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fcd34d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .claim-select.claim-bojun {
+      background-color: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .claim-select.claim-zeng {
+      background-color: rgba(192, 132, 252, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d8b4fe' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .claim-select.claim-xiu {
+      background-color: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236ee7b7' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    @media (max-width: 520px) {
+      .check-item.has-claim {
+        flex-wrap: wrap;
+        gap: 0;
+      }
+      .check-item.has-claim .check-label {
+        flex: 1 1 100%;
+        padding-bottom: 6px;
+      }
+      .check-item.has-claim .claim-select {
+        margin: 0 10px 10px 44px;
+      }
     }
 
     .add-row {
@@ -1123,7 +1210,7 @@
             <span class="team-name">🔥 修維&宏 Team</span>
             <span class="team-meta">台北・油車・自搭帳睡覺</span>
           </div>
-          <p class="team-role"><strong>鍋具＆火力＆清潔組：</strong>大湯鍋 × 2、直火燒水壺（選配）、料理工具組、冬季防寒瓦斯罐＋打火機、清潔組、大垃圾袋、<strong>露營椅 × 4</strong>。（＋自備帳篷寢具）</p>
+          <p class="team-role"><strong>自搭帳＆露營椅組：</strong>自搭帳＋<strong>露營椅 × 4</strong>（鍋具與清潔消耗品改為下方開放認領）。</p>
         </div>
       </div>
     </section>
@@ -1256,41 +1343,69 @@
               </div>
             </label>
           </li>
-          <li class="check-item" data-id="pub3" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="pub3" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="pub3" />
               <div class="item-content">
-                <div class="item-title">冬季／防寒型卡式瓦斯罐（3–4 罐） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">冬季／防寒型卡式瓦斯罐（3–4 罐） <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">山區低溫容易出氣不順、火力變小，務必買「冬季防寒／異丁烷比例較高」的瓦斯罐。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="pub3" aria-label="認領冬季／防寒型卡式瓦斯罐">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
-          <li class="check-item" data-id="pub4" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="pub4" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="pub4" />
               <div class="item-content">
-                <div class="item-title">防風打火機 <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">防風打火機 <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">備用火源，以防卡式爐點火器受潮失靈。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="pub4" aria-label="認領防風打火機">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
-          <li class="check-item" data-id="pub9" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="pub9" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="pub9" />
               <div class="item-content">
-                <div class="item-title">清潔組（洗碗精、菜瓜布、抹布、廚房紙巾） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">清潔組（洗碗精、菜瓜布、抹布、廚房紙巾） <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">羊肉爐鍋子較油，先用廚房紙巾擦過再洗會輕鬆非常多。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="pub9" aria-label="認領清潔組">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
-          <li class="check-item" data-id="pub10" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="pub10" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="pub10" />
               <div class="item-content">
-                <div class="item-title">大垃圾袋（3–5 個） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">大垃圾袋（3–5 個） <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">配合營區規定分類：一般垃圾、資源回收、廚餘。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="pub10" aria-label="認領大垃圾袋">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
           <li class="check-item" data-id="pub8" data-must="1" data-missing="0" data-team="miao" data-team-label="小黃喵喵">
             <label class="check-label">
@@ -1351,32 +1466,53 @@
               </div>
             </label>
           </li>
-          <li class="check-item" data-id="f2" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="f2" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="f2" />
               <div class="item-content">
-                <div class="item-title">大湯鍋 × 2（含鍋蓋） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">大湯鍋 × 2（含鍋蓋） <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">8 個人一鍋會搶不到料，建議帶 2 個大湯鍋分開煮最剛好。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="f2" aria-label="認領大湯鍋 × 2">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
-          <li class="check-item" data-id="f_kettle" data-must="0" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="f_kettle" data-must="0" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="f_kettle" />
               <div class="item-content">
-                <div class="item-title">直火燒水壺（不鏽鋼／鋁／鈦／琺瑯材質） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">直火燒水壺（不鏽鋼／鋁／鈦／琺瑯材質） <span class="badge-wrap"><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">泡熱茶、咖啡或泡麵用（切勿帶插電快煮壺，嚴禁直火且易跳電；若無直火壺也可直接用大湯鍋燒水）。</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="f_kettle" aria-label="認領直火燒水壺">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
-          <li class="check-item" data-id="f3" data-must="1" data-missing="1" data-team="xiu" data-team-label="修維&宏">
+          <li class="check-item has-claim" data-id="f3" data-must="1" data-missing="1" data-team="" data-team-label="待認領">
             <label class="check-label">
               <input type="checkbox" data-id="f3" />
               <div class="item-content">
-                <div class="item-title">料理工具組（湯勺、漏勺、長夾子、食物剪、菜刀、砧板） <span class="badge-wrap"><span class="badge badge-team-xiu">修維&宏</span><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
+                <div class="item-title">料理工具組（湯勺、漏勺、長夾子、食物剪、菜刀、砧板） <span class="badge-wrap"><span class="badge badge-must">必帶</span><span class="badge badge-missing">營區未提供</span></span></div>
                 <div class="item-desc">撈羊肉、剪青菜、拆包裝必備，首露最容易漏帶！</div>
               </div>
             </label>
+            <select class="claim-select" data-claim-id="f3" aria-label="認領料理工具組">
+              <option value="">🙋 待認領</option>
+              <option value="miao">🐱 小黃喵喵</option>
+              <option value="bojun">⛺ 伯駿小胡</option>
+              <option value="zeng">🎲 小曾小李</option>
+              <option value="xiu">🔥 修維&amp;宏</option>
+            </select>
           </li>
           <li class="check-item" data-id="f5" data-must="0" data-missing="0" data-team="zeng" data-team-label="小曾小李">
             <label class="check-label">
@@ -1840,6 +1976,7 @@
     // =========================================================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzjzcIuTpk4atZi-qT3JXJ9ZqISaprqTreoDCMFowYzY-pK_F65tjZL9drnpecHEgJfpQ/exec";
     const OWNED_LOCAL_KEY = "tesla_camping_owned_gear_v11";
+    const CLAIMS_LOCAL_KEY = "tesla_camping_claims_v11";
 
     const TEAM_META = {
       miao:  { label: "小黃喵喵", cls: "badge-team-miao" },
@@ -1849,12 +1986,104 @@
       other: { label: "個人／其他", cls: "badge-team-other" }
     };
 
+    const VALID_CLAIM_TEAMS = ["miao", "bojun", "zeng", "xiu"];
+
     const DEFAULT_LOCAL_OWNED = [
       { id: "init_1", team: "xiu",  item: "露營椅", qty: "4 張", note: "台北油車自備" },
       { id: "init_2", team: "miao", item: "露營椅", qty: "2 張", note: "南部自備" }
     ];
 
     let ownedItems = [];
+    let claimMap = {};
+
+    function loadLocalClaims() {
+      try {
+        const raw = localStorage.getItem(CLAIMS_LOCAL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function saveLocalClaims(claims) {
+      try {
+        localStorage.setItem(CLAIMS_LOCAL_KEY, JSON.stringify(claims));
+      } catch (e) {}
+    }
+
+    function applySingleClaimToDOM(itemId, team) {
+      const validTeam = VALID_CLAIM_TEAMS.includes(team) ? team : "";
+      const select = document.querySelector(`.claim-select[data-claim-id="${itemId}"]`);
+      if (!select) return;
+      select.value = validTeam;
+      select.classList.remove("claim-miao", "claim-bojun", "claim-zeng", "claim-xiu");
+      if (validTeam) select.classList.add("claim-" + validTeam);
+
+      const li = select.closest(".check-item");
+      if (li) {
+        li.dataset.team = validTeam;
+        li.dataset.teamLabel = validTeam && TEAM_META[validTeam] ? TEAM_META[validTeam].label : "待認領";
+      }
+    }
+
+    function applyClaimsToDOM(claims) {
+      document.querySelectorAll(".claim-select[data-claim-id]").forEach(select => {
+        const itemId = select.dataset.claimId;
+        const team = claims && typeof claims === "object" && claims[itemId] ? String(claims[itemId]) : "";
+        applySingleClaimToDOM(itemId, team);
+      });
+    }
+
+    async function handleClaimChange(selectEl) {
+      const itemId = selectEl.dataset.claimId;
+      const team = selectEl.value;
+      const prevTeam = claimMap[itemId] || "";
+
+      if (!GAS_WEBAPP_URL) {
+        if (team) claimMap[itemId] = team;
+        else delete claimMap[itemId];
+        saveLocalClaims(claimMap);
+        applySingleClaimToDOM(itemId, team);
+        showToast("已更新認領狀態！");
+        return;
+      }
+
+      selectEl.disabled = true;
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim", itemId, team })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && data.claims && typeof data.claims === "object") {
+          claimMap = data.claims;
+          applyClaimsToDOM(claimMap);
+        } else if (data && !data.error) {
+          if (team) claimMap[itemId] = team;
+          else delete claimMap[itemId];
+          applySingleClaimToDOM(itemId, team);
+        } else {
+          throw new Error(data && data.error ? data.error : "認領更新失敗");
+        }
+        showToast("已更新認領狀態！");
+      } catch (err) {
+        console.error(err);
+        applySingleClaimToDOM(itemId, prevTeam);
+        showToast("認領同步失敗，請稍後再試");
+      } finally {
+        selectEl.disabled = false;
+      }
+    }
+
+    document.getElementById("sectionsContainer").addEventListener("change", e => {
+      if (e.target.matches(".claim-select")) {
+        handleClaimChange(e.target);
+      }
+    });
 
     function setSyncStatus(mode, text) {
       const el = document.getElementById("ownedSyncStatus");
@@ -1913,6 +2142,8 @@
       if (!GAS_WEBAPP_URL) {
         ownedItems = loadLocalOwned();
         renderOwnedList();
+        claimMap = loadLocalClaims();
+        applyClaimsToDOM(claimMap);
         setSyncStatus("local", "🟡 本機暫存模式（尚未填入試算表網址）");
         if (showNotice) showToast("尚未填入 Apps Script 網址，目前為本機模式");
         return;
@@ -1926,8 +2157,12 @@
         if (data && Array.isArray(data.items)) {
           ownedItems = data.items;
           renderOwnedList();
+          if (data.claims && typeof data.claims === "object") {
+            claimMap = data.claims;
+            applyClaimsToDOM(claimMap);
+          }
           setSyncStatus("cloud", "🟢 雲端即時同步中（" + ownedItems.length + " 項）");
-          if (showNotice) showToast("已更新最新裝備清單");
+          if (showNotice) showToast("已更新最新裝備與認領狀態");
         } else {
           throw new Error("回傳格式錯誤");
         }
